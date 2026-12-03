@@ -1483,10 +1483,10 @@ public:
   //! \return Input stream.
   std::istream & read(std::istream &in, uint32_t count) {
 #if RAPIDJSON_HAS_CXX11
-    for (size_t i = 0; i < count; i++)
+    for (size_t i = 0; i < count && in; i++)
       elements.emplace_back(this, in);
 #else // RAPIDJSON_HAS_CXX11
-    for (size_t i = 0; i < count; i++)
+    for (size_t i = 0; i < count && in; i++)
       elements.push_back(PlyElement(this, in));
 #endif // RAPIDJSON_HAS_CXX11
     return in;
